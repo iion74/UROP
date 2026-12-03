@@ -18,7 +18,7 @@ NCS 자격증 수험자의 학습 메모·질문·퀴즈를 NCS 지식 지도에
 |---|---|
 | 웹 앱 기능·실행 | 아래 **학습량 분석 웹 앱** |
 | 최종 정책의 구조·학습·105차원 입력 | [연구 방법](docs/RESEARCH_METHOD.md) |
-| 결과 확인·오프라인 재생·전체 재생성 | [재현 가이드](docs/REPRODUCIBILITY.md) |
+| 결과 확인·재생·재학습·전체 재실행 | [재현 가이드](docs/REPRODUCIBILITY.md) |
 | 웹 앱 정량 평가(정확도·속도·에이전트) | [평가 결과](docs/STUDY_APP_EVALUATION.md) |
 | 논문 HWP·그림·신뢰구간 | [논문 안내](paper/README.md) |
 | 자료·모델 위치와 공개 범위 | [자료 안내](docs/DATA_AND_ARTIFACTS.md) |
@@ -138,17 +138,25 @@ data/models/...         최종 5개 경량 정책 모델
 `experiments/`의 일부 파일은 이름이 이전 실험이지만, 최종 정책 코드가 그 안의
 함수(데이터 적재·특징·통계)를 가져다 쓰므로 함께 둡니다.
 
-## 대용량 자료와 검증
+## 결과 재현
 
-[공개 snapshot Release](https://github.com/iion74/UROP/releases/tag/workspace-2026-10-26)에
-정책 모델 묶음과 문서 전문을 제외한 수치형 재생 자료를 제공합니다.
-원본 벤치마크와 NCS 자료는 원저작자 배포 조건을 따르며 저장소에 그대로 올리지 않습니다.
-인증정보·가상환경·개인 학습기록·재생성 가능한 캐시도 제외합니다.
+GPU·LLM 없이 논문 수치를 모두 다시 계산해 원본과 대조할 수 있습니다.
+[공개 Release](https://github.com/iion74/UROP/releases/tag/workspace-2026-10-26)의
+수치형 재생 자료(문서 원문 제외)를 저장소 루트에 풀고 실행합니다.
 
 ```bash
 pip install -r requirements-research.txt
 python -m pytest -q
+gh release download workspace-2026-10-26 --repo iion74/UROP \
+  --pattern urop-numeric-replay.tar.gz --dir /tmp/urop-release
+tar -xzf /tmp/urop-release/urop-numeric-replay.tar.gz -C .
+python scripts/replay_published_policy.py --seed 42   # 공개 모델로 성능 재생
+python scripts/retrain_from_replay.py                 # 5개 시드 재학습 후 전체 일치 확인
 ```
+
+두 스크립트는 결과가 원본 보고서와 다르면 실패합니다. 집계표·그림 재생성,
+원문 데이터부터의 전체 재실행, 실험 설정과 기록 위치는 [재현 가이드](docs/REPRODUCIBILITY.md)에 있습니다.
+원본 벤치마크와 NCS 자료는 원저작자 배포 조건에 따라 저장소에 포함하지 않습니다.
 
 이 저장소 공개는 논문 게재나 소프트웨어 사용권 자동 부여를 의미하지 않습니다.
 코드·모델·원고와 외부 데이터의 권리 및 재사용 조건을 각각 확인하세요.

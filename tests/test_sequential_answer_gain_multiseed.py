@@ -69,3 +69,22 @@ def test_aggregate_rejects_reused_train_sample_and_baseline_change():
         assert "baseline changed" in str(error)
     else:
         raise AssertionError("Changing the fixed-four baseline should fail")
+
+
+def test_ready_requires_trajectory_rows_not_only_manifest(tmp_path):
+    import json
+
+    from experiments.run_sequential_answer_gain_multiseed import DATASETS, _ready
+
+    counts = {dataset: 2 for dataset in DATASETS}
+    for dataset in DATASETS:
+        (tmp_path / f"{dataset}_train.manifest.json").write_text(
+            json.dumps({"status": "ready", "completed_rows": 2, "query_seed": 42}), encoding="utf-8")
+    assert not _ready(tmp_path, "train", 42, counts)  # published manifests alone are not data
+    for dataset in DATASETS:
+        (tmp_path / f"{dataset}_train.jsonl").write_text('{"id": 1}\n', encoding="utf-8")
+    assert not _ready(tmp_path, "train", 42, counts)  # incomplete rows
+    for dataset in DATASETS:
+        (tmp_path / f"{dataset}_train.jsonl").write_text('{"id": 1}\n{"id": 2}\n', encoding="utf-8")
+    assert _ready(tmp_path, "train", 42, counts)
+    assert not _ready(tmp_path, "train", 43, counts)  # wrong training-sample seed

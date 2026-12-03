@@ -32,7 +32,7 @@ The Git repository includes manuscripts, figures, review notes, historical
 reports, selected small JSON reports/manifests, and final policy models.
 Virtual environments, credentials, private study logs, caches, third-party
 original datasets and NCS PDFs are not uploaded. Official download instructions
-and a full file inventory are included. No Git LFS purchase is required.
+and a full file inventory are included.
 
 The numerical bundle supports offline replay of the final policy, not online
 latency measurement. Intermediate answer generation increases tokens and

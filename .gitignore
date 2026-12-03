@@ -3,7 +3,6 @@
 !/.gitignore
 !/.gitattributes
 !/.env.example
-!/AGENTS.md
 !/README.md
 !/requirements.txt
 !/UROP.py
@@ -15,7 +14,6 @@
 !/paper/
 !/requirements-research.txt
 !/requirements-research-snapshot.txt
-!/*.md
 !/data/
 !/.streamlit/
 /.streamlit/*
@@ -39,8 +37,6 @@
 credentials.json
 secrets.json
 .aws/
-.codex/
-.agents/
 
 # Environments, caches, test output, and editor files.
 .venv/
@@ -80,7 +76,7 @@ htmlcov/
 *.tar
 *.gz
 
-# Explicit publication requested by the project owner on 2026-10-26.
+# Published research outputs: manuscript, figures, reports, manifests and final policies.
 !/paper/**/*.hwp
 !/paper/**/*.pdf
 !/paper/**/*.csv

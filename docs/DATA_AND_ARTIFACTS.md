@@ -1,6 +1,6 @@
 # 자료·모델·공개 범위
 
-이 저장소는 공개 저장소다. 코드와 함께 소유자가 공개 요청한 최종 원고·그림·
+이 저장소는 공개 저장소다. 코드와 함께 최종 원고·그림·
 실험 보고서·최종 정책 모델을 포함한다. 문서는 연구 진행
 기록이며 게재·심사 완료를 뜻하지 않는다.
 
@@ -15,8 +15,7 @@
 | 최종 5개 정책 | [sequential_answer_gain_multiseed](../data/models/sequential_answer_gain_multiseed/) |
 | 대용량 정책 모델·수치형 재생 입력 | [GitHub Releases](https://github.com/iion74/UROP/releases/tag/workspace-2026-10-26) |
 
-파일을 보기 좋게 정리하되 기존 코드가 참조하는 경로는 바꾸지 않았다.
-Release 압축파일도 기존 상대경로를 유지한다. `artifacts/`는 로컬 생성
+Release 압축파일은 저장소 루트 기준 상대경로를 유지하므로 루트에서 그대로 해제한다. `artifacts/`는 로컬 생성
 폴더이며 Git에는 포함하지 않는다.
 
 ## 제외한 것
@@ -29,8 +28,7 @@ Release 압축파일도 기존 상대경로를 유지한다. `artifacts/`는 로
 - 문서 전문을 포함하는 중간 검색 기록: 그대로 재배포하는 대신 최종
   연구의 수치형 특징·점수·비용 기록을 Release로 제공한다.
 
-일반 Git에는 100 MiB 초과 파일을 넣을 수 없다. 이 작업은 Git LFS
-유료 저장소를 설정하거나 유료 서비스를 구매하지 않는다.
+일반 Git에는 100 MiB 초과 파일을 넣을 수 없으므로 대용량 묶음은 Release에 둔다.
 [GitHub 크기 안내](https://docs.github.com/en/repositories/working-with-files/managing-large-files/about-large-files-on-github)
 
 ## 외부 데이터 출처
