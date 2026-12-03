@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "dataset": "2wiki",
+  "split": "validation",
+  "source_split": "dev",
+  "source": "data/benchmarks/2wikimultihopqa/dev.json",
+  "output": "data/benchmarks/processed/2wiki/validation.jsonl",
+  "max_examples": 0,
+  "sampling": "all_in_source_order",
+  "seed": 42,
+  "stats": {
+    "rows": 12576,
+    "documents": 125760,
+    "gold_supports": 30654,
+    "duplicate_title_rows": 500,
+    "ambiguous_gold_rows": 28,
+    "invalid_sentence_labels": 70,
+    "answerability": {
+      "answerable": 12576
+    },
+    "hop_counts": {
+      "2": 12576
+    },
+    "reasoning_types": {
+      "bridge_comparison": 2751,
+      "comparison": 3040,
+      "compositional": 5236,
+      "inference": 1549
+    }
+  }
+}

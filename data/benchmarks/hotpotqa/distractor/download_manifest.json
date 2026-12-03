@@ -1,0 +1,9 @@
+{
+  "dataset": "hotpotqa/hotpot_qa",
+  "config": "distractor",
+  "splits": {
+    "train": 90447,
+    "validation": 7405
+  },
+  "storage": "datasets.save_to_disk"
+}

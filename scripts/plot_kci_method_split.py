@@ -26,7 +26,7 @@ from plot_kci_method_overview import (
 
 
 ROOT = Path(__file__).resolve().parents[1]
-OUTPUT_DIR = ROOT / "paper/figures"
+OUTPUT_DIR = ROOT / "results/figures"
 SINGLE_COLUMN_WIDTH = 84.0 / 25.4
 
 

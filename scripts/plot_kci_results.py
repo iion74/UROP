@@ -14,7 +14,7 @@ ROOT = Path(__file__).resolve().parents[1]
 ANALYSIS = ROOT / "data/benchmarks/multihop/context_reader_aware/analysis"
 SUMMARY_PATH = ANALYSIS / "sequential_answer_gain_multiseed.json"
 SEED_REPORT_DIR = ANALYSIS / "sequential_multiseed"
-OUTPUT_DIR = ROOT / "paper/figures"
+OUTPUT_DIR = ROOT / "results/figures"
 
 DATASETS = ("hotpotqa", "musique", "2wiki")
 DISPLAY_NAMES = ("HotpotQA", "MuSiQue", "2Wiki")

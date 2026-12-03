@@ -1,39 +1,32 @@
-# UROP research workspace snapshot — 2026-10-26
+# Paper results v1
 
-This release accompanies the organized public source repository. It is an
-artifact export of existing work, not a new training run or a peer-reviewed
-publication. See the root README for the final method and limitations.
+Experiment records for the paper 「다중 홉 질의응답을 위한 답변 이득 예측 기반
+단계별 검색 제어」. No new training or model calls were made to produce these assets.
 
 ## Assets
 
-- `urop-policy-models.tar.gz`: 86 locally trained policy-model files, preserving
-  their original `data/models/...` paths. Includes historical experiments, not
-  86 variants of the final method. The final five models are
-  `data/models/sequential_answer_gain_multiseed/policy_seed42..46.joblib` and are
-  also available directly in the source repository.
-- `urop-numeric-replay.tar.gz`: 18 numerical NPZ files under `artifacts/replay/`:
-  three complete validation datasets and three training samples for each of
-  five seeds. Includes IDs, numerical states, per-depth scores and cost records.
-  Does not include source-document text, question text, or gold answer strings.
-- `release_manifest.json` and `SHA256SUMS`: asset sizes and integrity checks.
+- `urop-numeric-replay.tar.gz`: 18 NPZ files under `artifacts/replay/` — full
+  validation for three datasets and the 2,000-question train samples for seeds
+  42–46. Question IDs, 105-dimensional states, per-depth EM/F1, output tokens
+  and estimated latency. No question, document or gold-answer text.
+- `urop-trajectory-logs.tar`: 18 gzip JSONL logs under `artifacts/logs/` (52,398
+  questions) with the generation manifests and `index.json`. Per search depth:
+  the model's answer, retrieved document IDs/titles/scores, EM/F1, support
+  recall, policy features, latency and tokens. Question text and evidence-chain
+  sentences are removed because they quote the source datasets.
+- `SHA256SUMS`, `release_manifest.json`: integrity checks.
 
-Extract the numerical bundle at the repository root, then run:
+## Usage
+
+Extract at the repository root, then:
 
 ```bash
 python scripts/replay_published_policy.py --seed 42
+python scripts/retrain_from_replay.py
 ```
 
-Use trusted model files only: joblib/pickle/PyTorch deserialization may execute
-code. See `requirements-research-snapshot.txt` for the export environment.
+Both fail if the result differs from the published reports. See
+`docs/REPRODUCIBILITY.md` for the full procedure.
 
-## Scope
-
-The Git repository includes manuscripts, figures, review notes, historical
-reports, selected small JSON reports/manifests, and final policy models.
-Virtual environments, credentials, private study logs, caches, third-party
-original datasets and NCS PDFs are not uploaded. Official download instructions
-and a full file inventory are included.
-
-The numerical bundle supports offline replay of the final policy, not online
-latency measurement. Intermediate answer generation increases tokens and
-estimated latency; the results do not demonstrate lower total computation cost.
+Load model files only from trusted sources: joblib/pickle deserialization may
+execute code.

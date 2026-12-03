@@ -1,7 +1,7 @@
 # 최종 연구 방법
 
 최종 실험의 식별자는 `sequential_best_future_f1_gain_hgb`이다. 이 문서는
-이전 파일럿이나 앱의 그래프 라우터가 아니라 **매 단계 STOP/SEARCH 정책**을 설명한다.
+이전 파일럿의 그래프 라우터가 아니라 **매 단계 STOP/SEARCH 정책**을 설명한다.
 
 ## 문제와 동작
 
@@ -77,7 +77,7 @@ HotpotQA 7,405 / MuSiQue-Ans 2,417 / 2WikiMultiHopQA 12,576문항의
 
 - 학습·평가: [evaluate_sequential_answer_gain_policy.py](../experiments/evaluate_sequential_answer_gain_policy.py)
 - 입력 구성·온라인 실행: [src/answer_gain_policy.py](../src/answer_gain_policy.py)의 `sequential_state`와
-  `StepwiseSearcher`. 학습·재생·웹 앱이 같은 특징 코드를 사용한다.
+  `StepwiseSearcher`. 학습과 재생이 같은 특징 코드를 사용한다.
 - 모델 설정: [evaluate_answer_gain_search_policy.py](../experiments/evaluate_answer_gain_search_policy.py)의 `_model`
 - 5시드 순차 실행: [run_sequential_answer_gain_multiseed.py](../experiments/run_sequential_answer_gain_multiseed.py)
 - 결과 집계: [analyze_sequential_answer_gain_multiseed.py](../experiments/analyze_sequential_answer_gain_multiseed.py)

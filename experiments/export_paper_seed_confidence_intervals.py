@@ -14,7 +14,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 REPORTS = ROOT / "data/benchmarks/multihop/context_reader_aware/analysis/sequential_multiseed"
-OUTPUT = ROOT / "paper/evidence"
+OUTPUT = ROOT / "results/evidence"
 SEEDS = (42, 43, 44, 45, 46)
 DATASETS = {"hotpotqa": ("HotpotQA", 7405), "musique": ("MuSiQue", 2417),
             "2wiki": ("2WikiMultiHopQA", 12576)}

@@ -1,7 +1,6 @@
 """Deterministic answer generation and EM/F1 scoring for QA benchmarks.
 
-This module is intentionally separate from the Korean MVP assistant.  It
-freezes a short-answer prompt and Ollama decoding settings so retrieval policy
+This module freezes a short-answer prompt and Ollama decoding settings so retrieval policy
 experiments change only the evidence supplied to the reader.
 """
 

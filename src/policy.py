@@ -2,8 +2,7 @@
 
 The policy is intentionally a NumPy softmax classifier rather than another
 language model.  It learns which bounded retrieval action recovers the most
-gold evidence for a query, while its runtime decision remains cheap enough for
-the local MVP.
+gold evidence for a query, while its runtime decision remains cheap.
 """
 
 from __future__ import annotations
@@ -44,7 +43,7 @@ class PolicyTrainingProgress:
 
 
 def profile_features(profile: EvidenceProfile) -> np.ndarray:
-    """Create the exact feature vector shared by training and MVP inference."""
+    """Create the exact feature vector shared by training and inference."""
     return np.asarray(
         (
             profile.score_concentration,

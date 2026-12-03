@@ -79,7 +79,7 @@ class SemanticRetriever:
         return self.index is not None and bool(self.chunks)
 
     def _load_learned_policy(self) -> None:
-        """Opt in to a trained action policy without making the MVP brittle."""
+        """Opt in to a trained action policy without making retrieval brittle."""
         if not settings.policy_model_path:
             return
         path = Path(settings.policy_model_path)
@@ -92,8 +92,8 @@ class SemanticRetriever:
             )
             self.policy_mode = f"학습 정책 · {path.name}"
         except (OSError, ValueError):
-            # A stale or partially copied artifact must never block the study
-            # assistant; its documented rule policy remains the safe fallback.
+            # A stale or partially copied artifact must never block retrieval;
+            # the documented rule policy remains the safe fallback.
             self.router = self.rule_router
             self.policy_mode = "규칙 기반 (학습 정책 불러오기 실패)"
 
@@ -120,7 +120,7 @@ class SemanticRetriever:
         ``persist=False`` is used by benchmark-context experiments that build
         one small, question-local index at a time.  It avoids creating hundreds
         of thousands of short-lived FAISS/JSON files while keeping the exact
-        same retrieval and graph implementation as the persistent MVP index.
+        same retrieval and graph implementation as the persistent index.
         """
         if not chunks:
             raise ValueError("인덱싱할 텍스트가 없습니다.")

@@ -1,0 +1,17 @@
+{
+  "dataset": "MuSiQue",
+  "source": {
+    "repository": "https://github.com/StonyBrookNLP/musique",
+    "google_drive_file_id": "1tGdADlNjWFaHLeZZGShh2IRcpO6Lv24h",
+    "release": "v1.0"
+  },
+  "storage": "official_release_zip",
+  "splits": {
+    "answerable_train": 19938,
+    "answerable_dev": 2417,
+    "answerable_test": 2459,
+    "full_train": 39876,
+    "full_dev": 4834,
+    "full_test": 4918
+  }
+}

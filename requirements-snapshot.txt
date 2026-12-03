@@ -1,11 +1,9 @@
-# Installed package snapshot at publication export; not the original experiment lockfile.
+# Package versions used to verify the published results (not the original experiment lockfile).
 # Python 3.12.3
-streamlit==1.60.0
 sentence-transformers==3.4.1
 faiss-cpu==1.14.3
 numpy==2.5.1
 PyMuPDF==1.28.0
-pandas==2.3.3
 requests==2.34.2
 python-dotenv==1.2.2
 rank-bm25==0.2.2

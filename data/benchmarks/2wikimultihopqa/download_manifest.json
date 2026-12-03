@@ -1,0 +1,14 @@
+{
+  "dataset": "2WikiMultiHopQA",
+  "source": {
+    "repository": "https://github.com/Alab-NII/2wikimultihop",
+    "download_url": "https://www.dropbox.com/s/ms2m13252h6xubs/data_ids_april7.zip?dl=1",
+    "release": "data_ids_april7"
+  },
+  "storage": "official_release_zip",
+  "splits": {
+    "train": 167454,
+    "dev": 12576,
+    "test": 12576
+  }
+}

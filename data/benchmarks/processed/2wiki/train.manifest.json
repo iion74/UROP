@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "dataset": "2wiki",
+  "split": "train",
+  "source_split": "train",
+  "source": "data/benchmarks/2wikimultihopqa/train.json",
+  "output": "data/benchmarks/processed/2wiki/train.jsonl",
+  "max_examples": 0,
+  "sampling": "all_in_source_order",
+  "seed": 42,
+  "stats": {
+    "rows": 167454,
+    "documents": 1674540,
+    "gold_supports": 404170,
+    "duplicate_title_rows": 9890,
+    "ambiguous_gold_rows": 252,
+    "invalid_sentence_labels": 2004,
+    "answerability": {
+      "answerable": 167454
+    },
+    "hop_counts": {
+      "2": 167454
+    },
+    "reasoning_types": {
+      "bridge_comparison": 34631,
+      "comparison": 51963,
+      "compositional": 76481,
+      "inference": 4379
+    }
+  }
+}

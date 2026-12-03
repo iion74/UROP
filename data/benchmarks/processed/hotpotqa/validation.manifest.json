@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "dataset": "hotpotqa",
+  "split": "validation",
+  "source_split": "validation",
+  "source": "data/benchmarks/hotpotqa/distractor",
+  "output": "data/benchmarks/processed/hotpotqa/validation.jsonl",
+  "max_examples": 0,
+  "sampling": "all_in_source_order",
+  "seed": 42,
+  "stats": {
+    "rows": 7405,
+    "documents": 73700,
+    "gold_supports": 14810,
+    "duplicate_title_rows": 7,
+    "ambiguous_gold_rows": 4,
+    "invalid_sentence_labels": 1,
+    "answerability": {
+      "answerable": 7405
+    },
+    "hop_counts": {
+      "2": 7405
+    },
+    "reasoning_types": {
+      "bridge": 5918,
+      "comparison": 1487
+    }
+  }
+}

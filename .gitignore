@@ -1,95 +1,76 @@
-# Publish source code and setup documentation only; keep local research assets private.
+# Publish the paper's code, results and experiment records only.
 /*
 !/.gitignore
 !/.gitattributes
 !/.env.example
 !/README.md
 !/requirements.txt
-!/UROP.py
+!/requirements-snapshot.txt
 !/src/
 !/experiments/
 !/scripts/
 !/tests/
 !/docs/
-!/paper/
-!/requirements-research.txt
-!/requirements-research-snapshot.txt
+!/results/
 !/data/
-!/.streamlit/
-/.streamlit/*
-!/.streamlit/config.toml
 
-# Keep data closed by default; allow only reviewed research reports and final policies.
+# Data: only the final experiment's manifests, reports and policies.
 /data/*
 !/data/benchmarks/
 !/data/models/
 /data/benchmarks/*
+!/data/benchmarks/hotpotqa/
+!/data/benchmarks/musique/
+!/data/benchmarks/2wikimultihopqa/
+!/data/benchmarks/processed/
 !/data/benchmarks/multihop/
+
+# Raw datasets: download records only.
+/data/benchmarks/hotpotqa/*
+!/data/benchmarks/hotpotqa/distractor/
+/data/benchmarks/hotpotqa/distractor/*
+!/data/benchmarks/hotpotqa/distractor/download_manifest.json
+/data/benchmarks/musique/*
+!/data/benchmarks/musique/download_manifest.json
+/data/benchmarks/2wikimultihopqa/*
+!/data/benchmarks/2wikimultihopqa/download_manifest.json
+
+# Preprocessing: statistics and checksums only.
+/data/benchmarks/processed/*/*
+!/data/benchmarks/processed/*/*.manifest.json
+
+# Trajectories: manifests and reports only (per-question logs are in Releases).
+/data/benchmarks/multihop/*
+!/data/benchmarks/multihop/context_reader_aware/
+/data/benchmarks/multihop/context_reader_aware/*
+!/data/benchmarks/multihop/context_reader_aware/full_validation/
+!/data/benchmarks/multihop/context_reader_aware/train_pool_seed4[2-6]_2000/
+!/data/benchmarks/multihop/context_reader_aware/analysis/
+/data/benchmarks/multihop/context_reader_aware/*/*
+!/data/benchmarks/multihop/context_reader_aware/full_validation/*.manifest.json
+!/data/benchmarks/multihop/context_reader_aware/train_pool_seed4[2-6]_2000/*.manifest.json
+!/data/benchmarks/multihop/context_reader_aware/analysis/sequential_answer_gain_multiseed.json
+!/data/benchmarks/multihop/context_reader_aware/analysis/reviewer_requests.json
+!/data/benchmarks/multihop/context_reader_aware/analysis/sequential_multiseed/
+/data/benchmarks/multihop/context_reader_aware/analysis/sequential_multiseed/*
+!/data/benchmarks/multihop/context_reader_aware/analysis/sequential_multiseed/policy_seed4[2-6].json
+
 /data/models/*
 !/data/models/sequential_answer_gain_multiseed/
+/data/models/sequential_answer_gain_multiseed/*
+!/data/models/sequential_answer_gain_multiseed/policy_seed4[2-6].joblib
 
-# Credentials and machine-specific configuration, including nested files.
+# Credentials, environments and caches.
 .env
 .env.*
 !.env.example
 *.pem
 *.key
-credentials.json
-secrets.json
-.aws/
-
-# Environments, caches, test output, and editor files.
-.venv/
-venv/
 __pycache__/
 *.py[cod]
 .pytest_cache/
-.mypy_cache/
-.ruff_cache/
-.coverage
-htmlcov/
-.idea/
-.vscode/
+.venv/
+venv/
 .DS_Store
 *.swp
 *.tmp
-
-# Datasets, models, results, and unpublished manuscripts.
-*.joblib
-*.pkl
-*.pickle
-*.npz
-*.npy
-*.pt
-*.pth
-*.safetensors
-*.gguf
-*.faiss
-*.jsonl
-*.parquet
-*.csv
-*.log
-*.hwp
-*.hwpx
-*.pdf
-*.zip
-*.tar
-*.gz
-
-# Published research outputs: manuscript, figures, reports, manifests and final policies.
-!/paper/**/*.hwp
-!/paper/**/*.pdf
-!/paper/**/*.csv
-!/docs/*.csv
-!/data/models/*.json
-!/data/models/sequential_answer_gain_multiseed/*.joblib
-/data/benchmarks/multihop/**
-!/data/benchmarks/multihop/**/
-!/data/benchmarks/multihop/**/*.json
-/data/benchmarks/multihop/**/chunks.json
-/data/benchmarks/multihop/**/chunk_graph.json
-/data/benchmarks/multihop/**/chunk_graph_meta.json
-/data/benchmarks/multihop/**/index_manifest.json
-
-# Release bundles are generated locally, not committed to Git.
-/artifacts/

@@ -5,7 +5,5 @@
 *.csv whitespace=cr-at-eol
 *.svg -whitespace
 *.pdf -text
-*.hwp -text
-*.hwpx -text
 *.png -text
 *.joblib -text

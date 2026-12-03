@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "dataset": "musique",
+  "split": "validation",
+  "source_split": "dev",
+  "source": "data/benchmarks/musique/musique_ans_v1.0_dev.jsonl",
+  "output": "data/benchmarks/processed/musique/validation.jsonl",
+  "max_examples": 0,
+  "sampling": "all_in_source_order",
+  "seed": 42,
+  "stats": {
+    "rows": 2417,
+    "documents": 48315,
+    "gold_supports": 6404,
+    "duplicate_title_rows": 1297,
+    "ambiguous_gold_rows": 0,
+    "invalid_sentence_labels": 0,
+    "answerability": {
+      "answerable": 2417
+    },
+    "hop_counts": {
+      "2": 1252,
+      "3": 760,
+      "4": 405
+    },
+    "reasoning_types": {
+      "2hop": 1252,
+      "3hop": 760,
+      "4hop": 405
+    }
+  }
+}
