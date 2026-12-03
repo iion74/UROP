@@ -67,9 +67,6 @@ python scripts/replay_published_policy.py --seed 42   # 공개 모델로 성능 
 python scripts/retrain_from_replay.py                 # 5개 시드 재학습 후 전체 일치 확인
 ```
 
-두 스크립트는 결과가 원본 보고서와 다르면 실패합니다. 집계표·그림 재생성,
-원문 데이터부터의 전체 재실행, 실험 설정은 [재현 가이드](docs/REPRODUCIBILITY.md)에 있습니다.
-
 ## 실험 파이프라인
 
 ```text
