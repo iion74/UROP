@@ -70,24 +70,40 @@ python scripts/retrain_from_replay.py                 # 5개 시드 재학습 �
 두 스크립트는 결과가 원본 보고서와 다르면 실패합니다. 집계표·그림 재생성,
 원문 데이터부터의 전체 재실행, 실험 설정은 [재현 가이드](docs/REPRODUCIBILITY.md)에 있습니다.
 
-## 실험 파이프라인과 기록
+## 실험 파이프라인
 
-| 단계 | 코드 | 공개된 기록 |
-|---|---|---|
-| 1. 원본 다운로드 | `experiments/download_hotpotqa.py`, `download_multihop_datasets.py` | `data/benchmarks/*/download_manifest.json` (출처·버전·문항 수) |
-| 2. 전처리 | `experiments/preprocess_multihop.py` | `data/benchmarks/processed/*/*.manifest.json` (통계), `processed/SHA256SUMS` |
-| 3. 검색·답변 궤적 생성 | `experiments/evaluate_context_reader_aware_prefixes.py` | 궤적 manifest(모델 digest·생성 설정·입력 지문), **문항별 로그**(Release) |
-| 4. 정책 학습·평가 | `experiments/evaluate_sequential_answer_gain_policy.py` | 시드별 보고서, 정책 모델 |
-| 5. 5개 시드 순차 실행 | `experiments/run_sequential_answer_gain_multiseed.py` | — |
-| 6. 집계·신뢰구간 | `experiments/analyze_sequential_answer_gain_multiseed.py`, `export_paper_seed_confidence_intervals.py` | 집계 JSON, `results/evidence/` |
-| 7. 추가 분석 | `experiments/analyze_reviewer_requests.py` | `reviewer_requests.json` |
-| 8. 그림 | `scripts/plot_kci_*.py`, `scripts/plot_reviewer_figures.py` | `results/figures/` |
-| 검증 | `scripts/replay_published_policy.py`, `retrain_from_replay.py`, `export_trajectory_logs.py` | — |
+```text
+다운로드 → 전처리 → 궤적 생성 → 정책 학습·평가 → 집계·추가 분석 → 그림
+```
 
+| 단계 | 코드 |
+|---|---|
+| 다운로드 | `download_hotpotqa.py`, `download_multihop_datasets.py` |
+| 전처리 | `preprocess_multihop.py` |
+| 궤적 생성 (Qwen3-8B) | `evaluate_context_reader_aware_prefixes.py` |
+| 정책 학습·평가 | `evaluate_sequential_answer_gain_policy.py` |
+| 5개 시드 순차 실행 | `run_sequential_answer_gain_multiseed.py` |
+| 집계·신뢰구간 | `analyze_sequential_answer_gain_multiseed.py`, `export_paper_seed_confidence_intervals.py` |
+| 추가 분석 | `analyze_reviewer_requests.py` |
+| 그림 | `plot_kci_*.py`, `plot_reviewer_figures.py` |
+| 재현 검증 | `replay_published_policy.py`, `retrain_from_replay.py` |
+
+실험 코드는 `experiments/`, 그림·검증 스크립트는 `scripts/`에 있습니다.
 `experiments/`의 다른 파일은 이름이 이전 실험이지만 위 코드가 그 안의 함수
-(데이터 적재·특징·통계)를 사용하므로 함께 둡니다. 로그의 내용과 읽는 법은
-[재현 가이드](docs/REPRODUCIBILITY.md#5-문항별-실험-로그)를, 공개 범위와 데이터 권리는
-[자료 안내](docs/DATA_AND_ARTIFACTS.md)를 참고하세요.
+(데이터 적재·특징·통계)를 사용하므로 함께 둡니다.
+
+## 실험 기록
+
+| 기록 | 위치 |
+|---|---|
+| 원본 출처·버전·문항 수 | `data/benchmarks/*/download_manifest.json` |
+| 전처리 통계·SHA-256 | `data/benchmarks/processed/` |
+| 궤적 생성 설정 (모델 digest·생성 옵션) | `data/benchmarks/multihop/context_reader_aware/*/` |
+| 문항별 실험 로그 | Release `urop-trajectory-logs.tar` |
+| 문항별 수치 기록 | Release `urop-numeric-replay.tar.gz` |
+
+로그의 내용과 읽는 법은 [재현 가이드](docs/REPRODUCIBILITY.md#5-문항별-실험-로그)를,
+공개 범위와 데이터 권리는 [자료 안내](docs/DATA_AND_ARTIFACTS.md)를 참고하세요.
 
 ## 저장소 구조
 
