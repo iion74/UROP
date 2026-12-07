@@ -85,9 +85,6 @@ python scripts/retrain_from_replay.py                 # 5개 시드 재학습 �
 | 그림 | `plot_kci_*.py`, `plot_reviewer_figures.py` |
 | 재현 검증 | `replay_published_policy.py`, `retrain_from_replay.py` |
 
-실험 코드는 `experiments/`, 그림·검증 스크립트는 `scripts/`에 있습니다.
-`experiments/`의 다른 파일은 이름이 이전 실험이지만 위 코드가 그 안의 함수
-(데이터 적재·특징·통계)를 사용하므로 함께 둡니다.
 
 ## 실험 기록
 
